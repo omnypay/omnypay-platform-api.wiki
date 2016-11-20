@@ -1,4 +1,4 @@
-#+TITLE: Pantheon Overview
+#+TITLE: OmnyPay Platform Overview
 #+STARTUP: indent showall
 #+AUTHOR: Ram Krishnan
 #+EMAIL: ram@omnypay.net
@@ -6,13 +6,13 @@
 
 * Introduction
 
-This document provides a high level overview of OmnyPay's Pantheon microservices architecture and the associated REST API.
+This document provides a high level overview of OmnyPay's Platform microservices architecture and the associated REST API.
 
 * System Overview
 
 [[assets/systemDiagram.png]]
 
-OmnyPay's Pantheon system offers the following key microservices that complement/augment cloud based retail checkout applications:
+OmnyPay's Platform system offers the following key microservices that complement/augment cloud based retail checkout applications:
 
 - Client Service - Session, Shopper, Basket and Receipts management API
 - Identity Service - Shopper Account management and authentication API
@@ -29,7 +29,7 @@ The following sections will provide an overview for each of these major service 
 
 ** Client Service
 
-This service provides the APIs that integrate with shopper facing mobile and web applications. Please refer to the [[http://pantheon.dev.omnypay.net:8080/index.html#/client][Swagger]] documentation for further details.
+This service provides the APIs that integrate with shopper facing mobile and web applications. Please refer to the [[http://api-doc.omnypay.net/#tag/client][Swagger]] documentation for further details.
 
 The key resources managed by this API are:
 
@@ -104,13 +104,13 @@ This resource is created as a final step of the Basket's transition to =complete
 
 This service provides a minimal implementation of a shopper account management and authentication API for merchants that don't already have their own facility.
 
-Please refer to the [[http://pantheon.dev.omnypay.net:8080/index.html#/identity][Swagger]] documentation for further details.
+Please refer to the [[http://api-doc.omnypay.net/#tag/identity][Swagger]] documentation for further details.
 
 * Getting Started
 
-All you need to get started with Pantheon is the [[https://curl.haxx.se/][curl]] command.
+All you need to get started with OmnyPay Platform is the [[https://curl.haxx.se/][curl]] command.
 
-All Pantheon REST end-points support the =application/json= content type for input and output content.
+All OmnyPay Platform REST end-points support the =application/json= content type for input and output content.
 
 A typical API call can be performed as follows:
 
