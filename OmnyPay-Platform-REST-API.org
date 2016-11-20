@@ -1,4 +1,3 @@
-#+TITLE: OmnyPay Platform Overview
 #+STARTUP: indent showall
 #+AUTHOR: Ram Krishnan
 #+EMAIL: ram@omnypay.net
