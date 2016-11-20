@@ -1,0 +1,8 @@
+digraph BasketStates {
+	"new" -> "complete-scan";
+	"complete-scan" -> "initiate-payment";
+	"initiate-payment" -> "ready-for-payment";
+	"ready-for-payment" -> "complete-transaction";
+	"complete-scan" -> "cancel-transaction";
+	"initiate-payment" -> "cancel-transaction";
+}

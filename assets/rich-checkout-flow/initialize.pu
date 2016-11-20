@@ -1,0 +1,18 @@
+-*- Mode: plantuml -*-
+
+@startuml
+participant MobileApp
+participant ClientService
+participant IdentityService
+
+MobileApp       -> ClientService: POST /client/session\n(device-id, merchant-id)
+ClientService   -> MobileApp: Session
+MobileApp       -> IdentityService: POST /identity/authentication\n(merchant-id, username, password)
+IdentityService	-> MobileApp:   {merchant-shopper-id, merchant-auth-token}
+MobileApp	-> ClientService: POST /client/basket\n(session-id)
+ClientService	-> MobileApp : {basket-id, items=[], offers}
+
+MobileApp	-> ClientService: POST /client/session/authenticate-shopper\n(session-id, merchant-shopper-id, merchant-auth-token)
+ClientService	-> MobileApp: AuthenticatedSession{shopper-id}
+@enduml
+

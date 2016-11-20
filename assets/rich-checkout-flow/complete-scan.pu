@@ -1,0 +1,13 @@
+-*- Mode: plantuml -*-
+
+@startuml
+participant MobileApp
+participant ClientService
+participant PoSAdapter
+participant PoS
+
+note over 	PoS: Calls PosAdapter REST API
+PoS             -> PoSAdapter: POST /pos/complete-scan (pos-id)
+PoSAdapter      -> ClientService: basket.complete-scan(basket-id)
+ClientService   -> MobileApp: 《complete-scan》
+@enduml

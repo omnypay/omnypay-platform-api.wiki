@@ -1,0 +1,79 @@
+digraph Pantheon {
+	/* OmnyPay Pantheon Overview */
+	node [shape=record,fontname=Helvetica, fontsize=10, width=2];
+	edge [arrowsize=0.75, arrowhead=open];
+	splines=line;
+	
+	rankdir = LR;
+	ratio = fill;
+
+	subgraph frontends {
+		node [fixedsize=true, width=1.3, fillcolor="#eeeeee", style=filled];
+		MobileApp [label="Mobile App"];
+		MerchantPortal [label="Merchant Portal"];
+		AdminPortal [label="Admin Portal"];
+	}
+	subgraph OPCloudServices {
+		node [shape=record, style=rounded, bgcolor="white"];
+		label = "OmnyPay Cloud";
+		CheckoutService [label="<mobileAPI> Client Service |\
+				 <identitySvc> Identity Service |\
+				 <mgmtSvc> Management Service |\
+				 <posSvc> PoS Service |\
+				 <lroSvc> LRO Service |\
+				 <eComSvc> eCommerce Service |\
+				 <paymentSvc> Wallet Service |\
+				 <issuerSvc> Issuer Service",
+				 height=3.5];
+		LROProxy [label="LRO Adapter"];
+		PoSProxy [label="Point of Sale Adapter"];
+		eCommerceProxy [label="e-Commerce Adapter"];
+	}
+	subgraph clusterPCI {
+		label = "PCI";
+		fontname = Helvetica;
+		node [shape=record, style=rounded, bgcolor="white"];
+		PaymentVaultProxy [label="<vaultProxy> Vault Adapter |\
+				   <payProxy> Payment Adapter",
+				   height=0.8];
+		IssuerProxy [label="<issuerProxy> Issuer Adapter"];
+		ConsumerDataVault [label="OP Data Vault", width=1.3];
+		CardVault [label="Card Vault",fixedsize=true, width=1.3, fillcolor="#eeeeee", style=filled];
+		PaymentSystem [label="Payment System",fixedsize=true, width=1.3, fillcolor="#eeeeee", style=filled];
+		ACHSystem [label="ACH System",fixedsize=true, width=1.3, fillcolor="#eeeeee", style=filled];
+		IssuerSystem [label="Issuer System",fixedsize=true, width=1.3, fillcolor="#eeeeee", style=filled];
+		color = "red";
+		bgcolor = "white";
+	}
+	subgraph externals {
+		node [fixedsize=true, width=1.3, fillcolor="#eeeeee", style=filled];
+		/* node [fillcolor="#eeeeee", style=filled] */
+		LROSystem [label="Loyalty, Rewards,\nOffers"];
+		PoSSystem [label="Point of Sale\nSystem"];
+		eCommerceSystem [label="e-Commerce\nSystem"];
+	}
+	MobileApp:e                 -> CheckoutService:mobileAPI;
+	MerchantPortal:e            -> CheckoutService:mgmtSvc;
+	AdminPortal:e               -> CheckoutService:mgmtSvc;
+	CheckoutService:mobileAPI   -> MobileApp:e;
+	CheckoutService:posSvc      -> PoSProxy:w;
+	CheckoutService:lroSvc      -> LROProxy:w;
+	CheckoutService:eComSvc     -> eCommerceProxy:w;
+	CheckoutService:paymentSvc  -> PaymentVaultProxy:w;
+	CheckoutService:issuerSvc   -> IssuerProxy:w;
+	PoSProxy:w                  -> CheckoutService:posSvc;
+	PoSProxy                    -> PoSSystem;
+	LROProxy:w                  -> CheckoutService:lroSvc;
+	LROProxy                    -> LROSystem;
+	eCommerceProxy:w            -> CheckoutService:eComSvc;
+	eCommerceProxy              -> eCommerceSystem;
+	PaymentVaultProxy:w         -> CheckoutService:paymentSvc;
+	PaymentVaultProxy:vaultProxy-> CardVault:w;
+	PaymentVaultProxy:vaultProxy-> ConsumerDataVault:w;
+	PaymentVaultProxy:payProxy  -> PaymentSystem:w;
+	PaymentVaultProxy:payProxy  -> ACHSystem:w;
+	IssuerProxy:w               -> CheckoutService:issuerSvc;
+	IssuerProxy                 -> IssuerSystem:w;
+}
+
+/* dot -Tpng systemDiagram.dot > systemDiagram.png */

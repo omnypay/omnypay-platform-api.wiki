@@ -1,0 +1,16 @@
+-*- Mode: plantuml -*-
+
+@startuml
+participant MobileApp
+participant ClientService
+participant OfferService
+participant PoSAdapter
+participant PoS
+
+note over 	PoS: Calls PosAdapter REST API
+PoS		-> PoSAdapter: POST /pos/update-basket (pos-id, items*)
+PoSAdapter	-> ClientService: basket.update(basket-id, items*)
+ClientService   -> OfferService: offer.find-sku-offers(merchant-id, sku)+
+OfferService	-> ClientService: sku-offers+
+ClientService	-> MobileApp: 《basket-update-notification》 {items, offers*}
+@enduml

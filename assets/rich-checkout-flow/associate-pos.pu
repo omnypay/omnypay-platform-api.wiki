@@ -1,0 +1,13 @@
+-*- Mode: plantuml -*-
+
+@startuml
+participant MobileApp
+participant ClientService
+participant PoSAdapter
+participant PoS
+
+MobileApp	-> ClientService: POST /client/basket/associate-pos (basket-id, pos-id)
+ClientService	-> PoSAdapter: pos-adapter.associate-basket (basket-id, pos-id)
+PoSAdapter      -> PoS: 《associated》
+@enduml
+

@@ -1,0 +1,26 @@
+-*- Mode: plantuml -*-
+
+@startuml
+participant MobileApp
+participant ClientService
+participant OfferService
+participant PoSAdapter
+participant PoS
+
+MobileApp	-> ClientService: POST /client/payment\n(basket-id, payment-instrument-id)
+ClientService   -> PoSAdapter: pos.reconcile-total(pos-id, items-and-discounted-totals)
+
+PoSAdapter      -> PoS: 《reconcile-total》
+PoS     	-> PoSAdapter: POST /pos/ready-for-payment (pos-id)
+PoSAdapter	-> ClientService: basket.ready-for-payment(basket-id)
+
+ClientService   -> WalletService: wallet.pay(payment-instrument-id, amount)
+WalletService   -> ClientService: {status}
+ClientService   -> PoSAdapter: pos.complete-transaction(basket-id, transaction-id, amount)
+PoSAdapter      -> PoS: 《complete-transaction》
+PoSAdapter	-> ClientService: {ok}
+ClientService 	-> ReceiptService:  receipt.create(shopper-id, basket-id, receipt-details*)
+ReceiptService 	-> ClientService: {receipt}
+ClientService 	-> MobileApp: {receipt}
+
+@enduml

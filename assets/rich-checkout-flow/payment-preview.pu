@@ -1,0 +1,13 @@
+-*- Mode: plantuml -*-
+
+@startuml
+participant MobileApp
+participant ClientService
+participant OfferService
+participant PoS
+
+MobileApp	-> ClientService: POST /client/payment-preview (basket-id, payment-instrument-id)
+ClientService   -> OfferService: offer.find-payment-type-offers(merchant-id, payment-instrument-type)
+OfferService	-> ClientService: payment-type-offers+
+ClientService	-> MobileApp: {basket-id, payment-instrument-id, payment-type-offers*}
+@enduml
