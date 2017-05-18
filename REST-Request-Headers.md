@@ -38,8 +38,8 @@ This is an HMAC SHA256 signature calculated from many of the elements of the API
 * `timestamp` -  Unix Epoch in Seconds at the time of making the call
 * `apiKey` - The `api-key` described earlier
 * `urlPath` - The Path component of the URL. I.E. the part after the host:port
-* correlationId - The correlation id as described earlier
-* payload - The body of the request as exactly as it will be sent 
+* `correlationId` - The correlation id as described earlier
+* `payload` - The body of the request as exactly as it will be sent 
 
 ### Example Javascript implementation
 
