@@ -158,12 +158,13 @@ Some of the one-time setup API calls have been elided for brevity. The following
 
 ** Authenticate-Shopper
 
-Prior to this step, the MobileApp needs to have created a session using the =POST /client/session= API. The =session-id= and =AUTH_TOKEN= from that call are required for the following API calls.
+Prior to this step, the MobileApp needs to have created a session using the =POST /client/session= API and the =POST /identity/authentication= API.  The =session-id= from that call are required for the following API calls.
+
+This request will validate the shopper ID setup by the =/identity/authentication= with the merchant or the Omnway Identity Service and return the AUTH_TOKEN that should be also used for every following call.
 
 #+BEGIN_SRC shell-script
   curl -i \
        -H "Content-Type: application/json" \
-       -H "Authorization: Bearer ${AUTH_TOKEN}" \
        -XPOST http://${SERVER}/client/session/authenticate-shopper '{
     "merchant-shopper-id" : "4048acd6-24d2-4dec-9511-880277893005",
     "merchant-auth-token" : ${MERCHANT_AUTH_TOKEN},
