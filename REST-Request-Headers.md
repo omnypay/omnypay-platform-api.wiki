@@ -63,7 +63,7 @@ function generateSignature(apiSecret,
                         urlPath,
                         payload].join(""),
         pass1 = CryptoJS.HmacSHA256(stringToHash, apiSecret),
-        hash = CryptoJS.enc.Base64.stringify(pass1);
+        hash = CryptoJS.enc.Hex.stringify(pass1);
     console.debug("stringToHash: " + stringToHash);
     console.debug("hash: " + hash);
     return hash;
