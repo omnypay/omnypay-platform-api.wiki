@@ -34,7 +34,7 @@ This is an HMAC SHA256 signature calculated from many of the elements of the API
 ### Input elements of the Signature:
 
 * `apiSecret` - The Secret portion of the `api-key` / `api-secret`
-* `requestMethod` - Request Method. Should be `HTTPS` (You shouldn't be using `HTTP`)
+* `requestMethod` - Request Method. This should be "GET", "POST", "PUT" etc.
 * `timestamp` -  Unix Epoch in Seconds at the time of making the call
 * `apiKey` - The `api-key` described earlier
 * `urlPath` - The Path component of the URL. I.E. the part after the host:port
